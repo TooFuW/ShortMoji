@@ -36,6 +36,9 @@ icon.run_detached()
 # Variable to store the last pressed keys
 buffer = []
 
+# ";" is on the same key as ":" on QWERTY, but without shift
+TRIGGERS = (":", ";")
+
 # Initialize the keyboard controller
 kboard = Controller()
 
@@ -62,6 +65,8 @@ def on_press(key):
     try:
         # Getting the key when it's a simple character (like "a", "b", "c", "!"...)
         if len(str(key.char)) == 1:
+            if key.char in TRIGGERS:
+                buffer = []
             buffer.append(str(key.char))
     except:
         try:
@@ -77,11 +82,11 @@ def on_press(key):
     elif len(buffer) > 0 and buffer[-1] == "backspace":
         buffer.pop()
     # Keep only up to 7 characters if it looks like a shortcut
-    if len(buffer) > 7 or (len(buffer) > 0 and (buffer[0] != ":")):
+    if len(buffer) > 7 or (len(buffer) > 0 and (buffer[0] not in TRIGGERS)):
         buffer = []
     # Check if the buffer ends with one of the shortcuts
     if len(buffer) > 0 and buffer[-1] == "space":
-        comparaison = "".join(buffer[:-1])
+        comparaison = ":" + "".join(buffer[1:-1])
         try:
             replace_with_emoji(emojis[comparaison])
         except Exception as e:

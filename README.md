@@ -174,8 +174,16 @@ ShortMoji makes it easy to insert emojis and special characters anywhere with si
 |-|-|
 | `:>> `   | → |
 | `:<< `   | ← |
-| `:à `    | À |
-| `:é `    | É |
+| `:ag `   | à |
+| `:ea `   | é |
+| `:eg `   | è |
+| `:ec `   | ê |
+| `:ug `   | ù |
+| `:à ` or `:Ag ` | À |
+| `:é ` or `:Ea ` | É |
+| `:è ` or `:Eg ` | È |
+| `:Ec `   | Ê |
+| `:Ug `   | Ù |
 | `:pi `   | π |
 | `:si `   | σ |
 
@@ -248,6 +256,8 @@ Create a new file called `shortmoji.desktop` with the following contents:
 
 ## How to use it
 Type a shortcut from the list [HERE](https://github.com/TooFuW/ShortMoji?tab=readme-ov-file#keyboard-shortcuts), press `space` and it will automatically be replaced by the corresponding emoji or special character, it's that simple ! 🥳
+
+Every shortcut also works with `;` instead of `:` (for example `;fi `), which is easier to type on a QWERTY keyboard ! ⌨️
 
 ![Gif](https://github.com/TooFuW/ShortMoji/blob/main/img/ShortMojiGif.gif)
 
